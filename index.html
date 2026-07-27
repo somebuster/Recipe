@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cupboard Recipes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>🥫 Cupboard Recipes</h1>
+    <p class="subtitle">Tell us what's in your kitchen — we'll tell you what to cook.</p>
+  </header>
+
+  <main>
+    <section class="pantry-panel" aria-label="Your pantry">
+      <h2>Your ingredients</h2>
+      <form id="add-form" class="add-form">
+        <input
+          id="ingredient-input"
+          type="text"
+          placeholder="Add an ingredient, e.g. rice, eggs, onion…"
+          autocomplete="off"
+        />
+        <button type="submit">Add</button>
+      </form>
+
+      <div id="pantry-list" class="chip-list" aria-live="polite"></div>
+
+      <div class="pantry-actions">
+        <label class="staples-toggle">
+          <input type="checkbox" id="assume-staples" checked />
+          Assume I always have salt, pepper, oil, butter, sugar &amp; water
+        </label>
+        <button id="clear-pantry" type="button" class="link-btn">Clear all</button>
+      </div>
+
+      <details class="quick-add">
+        <summary>Quick add common staples</summary>
+        <div id="quick-add-list" class="chip-list"></div>
+      </details>
+    </section>
+
+    <section class="results-panel" aria-label="Matching recipes">
+      <div class="results-toolbar">
+        <input id="search-input" type="text" placeholder="Search recipes…" />
+        <select id="missing-filter">
+          <option value="any">Any match</option>
+          <option value="0">I can make it now (0 missing)</option>
+          <option value="1">Missing at most 1</option>
+          <option value="2">Missing at most 2</option>
+          <option value="3">Missing at most 3</option>
+        </select>
+      </div>
+      <div id="tag-filters" class="chip-list tag-filters"></div>
+
+      <p id="results-count" class="results-count"></p>
+      <div id="recipe-list" class="recipe-grid"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Everything runs locally in your browser — your pantry list is saved on this device only.</p>
+  </footer>
+
+  <script src="recipes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
